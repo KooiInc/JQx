@@ -225,7 +225,7 @@ function getNamedListenerFactory(jqx) {
   return function(type, name) {
     name = isNonEmptyString(name) && name;
     type = isNonEmptyString(type) && type;
-    return name && type && jqx.listenerStore[type][name];
+    return name && type ? jqx.listenerStore[type]?.[name] : null;
   };
 }
 
