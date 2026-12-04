@@ -223,8 +223,8 @@ function assignListeners(handlerFns, params, handlerWrapper) {
 
 function getNamedListenerFactory(jqx) {
   return function(type, name) {
-    name = isNonEmptyString(name) && name;
-    type = isNonEmptyString(type) && type;
+    type = isNonEmptyString(type) && type || null;
+    name = isNonEmptyString(name) && name || null;
     return name && type ? jqx.listenerStore[type]?.[name] : null;
   };
 }
