@@ -282,9 +282,9 @@ function clickActionsFactory($) {
       // create the 'invoke' button
       const bttnListen = $.button({class: `exRunBttn`, text: `invoke`, data: {exec: 1, rightclicks: 0}});
       
-      // create (initial disabled) removal button and add a 'once' listener
+      // create (initially disabled) removal button and add a 'once' listener
       const bttnRemove = $.button({class: `exRunBttn`, text: `remove`, disabled: true, data: {remove: 1}})
-      .once(`click`, function({me}) {
+      .on(`click`, function({me}) {
         $.getNamedListener(`click`, `handleExec`)?.unListen();
         $.getNamedListener(`contextmenu`, `handleExec`)?.unListen();
         me.node.disabled = true;
@@ -301,10 +301,9 @@ function clickActionsFactory($) {
         node: bttnCreate.node, // use the existing node
         name: `createHandler`, // the button will have the [data-hid='createHandler'] attribute
         handler: function(evt, me) {
-          // add listener for the second button if not already in place
-          const listenerDone = $.getNamedListener(`click`, `handleExec`);
-          // add listener if not already done (listenerDone)
-          if (!listenerDone) {
+          // add listener for the second button ('invoke') if not already in place
+          const getClickListener = $.getNamedListener(`click`, `handleExec`);
+          if (!getClickListener) {
             $.handle( {
               type: "click, contextmenu",
               selector: `button[data-exec]`,
@@ -316,23 +315,23 @@ function clickActionsFactory($) {
           // enable removal button
           $(`[data-remove]`).rmAttr(`disabled`);
           // popup result
-          return showHandlingResult(listenerDone);
+          return showHandlingResult(getClickListener);
         }
       });
       
-      function showHandlingResult(listenerDone) {
+      function showHandlingResult(maybeListening) {
         const listener = $.getNamedListener(`click`, `handleExec`)
         const getNamedListenerObjectForDisplay = JSON.stringify(
           listener, (k, v) => $.IS(v, Function) ? `function() {...}` : v, 2);
         const handlerCode = $.escHtml(String(listener.initialHandler));
         $.Popup.show({
           content: $.div(
-            listenerDone ? `Already listening` : `handler created, click [invoke] button`,
-            !listenerDone
+            maybeListening ? `Already listening` : `handler created, click [invoke] button`,
+            !maybeListening
               ? $.p(`<code>\$.getNamedListener("click", "handleExec")</code> =>`,
                 $.pre({style: "margin-top: 0"}, getNamedListenerObjectForDisplay))
               : ``),
-          closeAfter: (!listenerDone ? 60 : 2)
+          closeAfter: (!maybeListening ? 60 : 2)
         });
       }
       
@@ -363,9 +362,7 @@ function clickActionsFactory($) {
       $.div(bttnCreate, bttnListen, bttnRemove).showInExample(evt, true);
     },
     renderToEx(evt) {
-             $.div({style: "color:red;font-weight:bold", class: "exRT"}, `WORLD!`)
-        .showInExample(evt).removeAfter(10);
-
+      $.div({style: "color:red;font-weight:bold", class: "exRT"}, `WORLD!`).showInExample(evt).removeAfter(10);
       setTimeout(_ => $.span(`HELLO `).renderTo($(`.exRT`), $.at.start), 2000);
     },
     popupShowEx: () => {
