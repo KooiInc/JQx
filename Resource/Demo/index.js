@@ -212,6 +212,7 @@ if (!debug) {
   
   // create a custom function named 'cbBox'
   $.fn(`cbBox`, checkboxJQxFactory);
+  console.log($.cbBox);
   
   // the actual custom function
   function checkboxJQxFactory(me, spec) {
