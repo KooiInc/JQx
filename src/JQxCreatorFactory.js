@@ -1,8 +1,8 @@
 import {
+  cleanupHtml,
   clearAllTimers,
   convert2Bool,
   escHtml,
-  cleanupHtml,
   HandlerFactory,
   insertPositions,
   IS,
@@ -304,8 +304,7 @@ function staticMethodsFactory(jqx) {
     proxyWrapper,
     text(str, isComment = false) {
       isComment && jqx.allowTags(`#comment`);
-      const elem = isComment ? document.createComment(str) : document.createTextNode(str);
-      return elem;
+      return isComment ? document.createComment(str) : document.createTextNode(str);
     },
     node(selector, root = document) { return root.querySelector(selector, root); },
     nodes(selector, root = document) { return [...root.querySelectorAll(selector, root)]; },
