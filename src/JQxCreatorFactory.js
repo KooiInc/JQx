@@ -304,8 +304,7 @@ function staticMethodsFactory(jqx) {
     proxyWrapper,
     text(str, isComment = false) {
       isComment && jqx.allowTags(`#comment`);
-      const elem = isComment ? jqx.comment(str) : document.createTextNode(str);
-      jqx.prohibitTags(`#comment`);
+      const elem = isComment ? document.createComment(str) : document.createTextNode(str);
       return elem;
     },
     node(selector, root = document) { return root.querySelector(selector, root); },

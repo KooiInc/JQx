@@ -1,5 +1,7 @@
-// Standalone available @ https://www.npmjs.com/package/tinydom-es
-// Src/helpers.js
+/*
+  Bundled by es-build.
+  Moduled available @ https://www.npmjs.com/package/tinydom-es
+*/
 var checkType = typeCheckFactory();
 var maybe = maybeFactory();
 var converts = { html: `innerHTML`, text: `textContent`, class: `className` };
@@ -94,8 +96,6 @@ function validateElementTagName(tagName) {
 function validateTag(name, customElementRegistry2, createElement2) {
   return validateElementTagName(name) && (name in customElementRegistry2 || !checkType(createElement2(name), HTMLUnknownElement));
 }
-
-// Src/tinyDOM.js
 var elementFunctionCollection = Object.create(null, {});
 var customElementRegistry = Object.create(null, {});
 var tagFunctionError = (tag) => {
